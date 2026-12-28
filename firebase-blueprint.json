@@ -1,0 +1,418 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public portfolio site configuration including profile, about, contact, resume metadata, marquee items, and footer note.",
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "object",
+          "description": "Owner profile and hero/about content."
+        },
+        "contact": {
+          "type": "object",
+          "description": "Public contact channels and optional form endpoint."
+        },
+        "resume": {
+          "type": "object",
+          "description": "Metadata for the uploaded PDF resume stored in Firebase Storage."
+        },
+        "membership": {
+          "type": "object",
+          "description": "IEEE or professional membership card details."
+        },
+        "marqueeItems": {
+          "type": "array",
+          "description": "Bounded list (max 20) of concise capability labels shown in the divider marquee."
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Footer attribution line."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the authorized admin who performed the update."
+        }
+      },
+      "required": ["profile", "contact", "resume", "membership", "marqueeItems", "footerNote", "updatedAt", "updatedBy"]
+    },
+    "SkillGroup": {
+      "title": "SkillGroup",
+      "description": "A categorized group of technical skills displayed in the Skills section.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "index": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (max 30) of skill names."
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["id", "index", "title", "items", "order", "updatedAt", "updatedBy"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "A portfolio project card and case study detail entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "index": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Bounded list (max 20) of technology tags."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Bounded list (max 3) of domain filter keys: ai-ml, iot, web."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "liveDemoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "domainLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "id",
+        "index",
+        "title",
+        "subtitle",
+        "description",
+        "technologies",
+        "categories",
+        "image",
+        "imageAlt",
+        "githubUrl",
+        "liveDemoUrl",
+        "isFeatured",
+        "domainLabel",
+        "order",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "ExperienceItem": {
+      "title": "ExperienceItem",
+      "description": "An internship or work experience entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "period": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["id", "organization", "role", "type", "period", "summary", "note", "order", "updatedAt", "updatedBy"]
+    },
+    "EducationItem": {
+      "title": "EducationItem",
+      "description": "An academic degree and institution entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "degree": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "stage": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "cgpa": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "graduationYear": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["id", "degree", "institution", "location", "stage", "cgpa", "graduationYear", "details", "order", "updatedAt", "updatedBy"]
+    },
+    "CredentialItem": {
+      "title": "CredentialItem",
+      "description": "A certification, workshop, membership, event, or achievement entry with optional uploaded certificate.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "placeholderNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "certificateUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "certificateFileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "certificateStoragePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["certification", "achievement"]
+        },
+        "certificateNumber": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "title",
+        "description",
+        "placeholderNote",
+        "issuer",
+        "date",
+        "certificateUrl",
+        "certificateFileName",
+        "certificateStoragePath",
+        "entryType",
+        "certificateNumber",
+        "order",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed allowlist record granting admin CMS permissions to a specific Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": ["email", "active"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{docId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Single public site configuration document at /portfolio/site."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillGroup" },
+      "description": "Publicly readable, admin-writable categorized skill groups."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Publicly readable, admin-writable featured portfolio projects."
+    },
+    "/experience/{expId}": {
+      "schema": { "$ref": "#/entities/ExperienceItem" },
+      "description": "Publicly readable, admin-writable internships and experience entries."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/EducationItem" },
+      "description": "Publicly readable, admin-writable education entries."
+    },
+    "/credentials/{credId}": {
+      "schema": { "$ref": "#/entities/CredentialItem" },
+      "description": "Publicly readable, admin-writable certifications and achievements."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only allowlist of authorized admin UIDs managed exclusively via Firebase Console."
+    }
+  }
+}

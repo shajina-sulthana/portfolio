@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0A0A0C;
+  --color-charcoal: #121216;
+  --color-surface: #111115;
+  --color-studio: #0D0D10;
+  --color-ivory: #F5F0E8;
+  --color-parchment: #C9C2B6;
+  --color-stone: #9C9486;
+  --color-champagne: #D4B47C;
+  --color-champagne-light: #E5CCA0;
+  --color-champagne-muted: #9E8250;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #0A0A0C;
+  color: #F5F0E8;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0A0A0C;
+  color: #F5F0E8;
+  overflow-x: clip;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4B47C;
+}
+
+/* Subtle dark hairline utility */
+.hairline-border {
+  border: 1px solid rgba(245, 240, 232, 0.1);
+}
+
+.hairline-divider {
+  border-top: 1px solid rgba(245, 240, 232, 0.09);
+}
+
+/* Ambient slow drift for hero studio light (compositor-only) */
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+.animate-ambient-float {
+  animation: ambientFloat 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #D4B47C;
+  outline-offset: 3px;
+}
+
+/* Smooth reveal animation classes (zero-latency readable fallback if JS or reduced-motion active) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Soft side/top blend so the portrait melts seamlessly into obsidian while keeping the lower torso crisp and grounded */
+.hero-portrait-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000 22%, #000 78%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000 18%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000 22%, #000 78%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000 18%, #000 100%);
+  mask-composite: intersect;
+}
+
+.hero-portrait-3d {
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-portrait-3d.is-tilting {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient-float {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-portrait-3d,
+  .hero-portrait-3d.is-tilting {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Fine horizontal marquee divider */
+@keyframes subtleMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: subtleMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

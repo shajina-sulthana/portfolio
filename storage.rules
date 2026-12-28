@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthorizedAdmin() {
+      return request.auth != null
+        && (
+          (request.auth.token.email_verified == true
+            && request.auth.token.email == 'sshajinkareem@gmail.com')
+          || (
+            firestore.exists(/databases/ai-studio-shajinasulthanak-f6778e77-9aca-4f27-95bc-b2b31506d867/documents/admins/$(request.auth.uid))
+            && firestore.get(/databases/ai-studio-shajinasulthanak-f6778e77-9aca-4f27-95bc-b2b31506d867/documents/admins/$(request.auth.uid)).data.active == true
+          )
+        );
+    }
+
+    function isValidImage() {
+      return request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp|avif)');
+    }
+
+    function isValidPdf() {
+      return request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+
+    function isValidCertificate() {
+      return request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && (
+          request.resource.contentType == 'application/pdf'
+          || request.resource.contentType.matches('image/(jpeg|jpg|png|webp)')
+        );
+    }
+
+    // Profile portraits
+    match /portfolio/profile/{fileName} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isValidImage();
+      allow delete: if isAuthorizedAdmin();
+    }
+
+    // Project cover images
+    match /portfolio/projects/{projectId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isValidImage();
+      allow delete: if isAuthorizedAdmin();
+    }
+
+    // Certificate uploads (PDF or image)
+    match /portfolio/certificates/{credId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isValidCertificate();
+      allow delete: if isAuthorizedAdmin();
+    }
+
+    // Resume PDF uploads
+    match /portfolio/resume/{fileName} {
+      allow read: if true;
+      allow create, update: if isAuthorizedAdmin() && isValidPdf();
+      allow delete: if isAuthorizedAdmin();
+    }
+  }
+}
